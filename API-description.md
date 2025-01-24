@@ -129,7 +129,15 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-:pencil2: *Write your text here*
+:pencil2: The example API corresponding to our Cookbook idea is the Spoonacular API. This is Nutrition, Recipe and Food API that have a database upto 300K recipes and 80K food products. It is developed with the purpose of understanding the relationship between ingredients, nutrition, allergens that can be seen in a recipe.
+
+The Spoonacular API provides endpoints for searching recipes, ingredients and food products with nutritional information. It is a RESTful API with JSON responses returned. Authentication step is handled via API keys included to ensure security. Some of the key endpoints users can fetch data are food search, recipe search, compute ingredient quantities etc. The API uses standard HTTP response codes to indicate success or failure with detailed error massages provided in JSON format.
+
+The API can be classified as a CRUD REST since it does both searching and retrieving data. Also adding new recipes is also using POST commands is possible where a CREATE operation (CRUD command) will execute in the database to add the new record. 
+
+An example client that can benifit from this API is a meal planner. A meal planner app can use this API to search for ingredients, recommendations for recipes and personalized meal plans.
+
+
 
 ---
 
