@@ -89,7 +89,14 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+:pencil2: The Cookbook API is designed to facilitate the management of recipes, users, and their interactions. Here’s a breakdown of the main concepts and their relationships:
+
+- API allows users to register with CookBok. User profiles contain basic information such as username, email, password (hashed) and preferences (favorite recipes and ingredients). Registered users can create and update recipes as well as review existing recipes. Also, users can search for recipes by ingredients or keywords. Moreover, guest users are allowed to view, search and review recipes.
+- Endpoints for “recipes” facilitate uses to create, search and view list of recipes. Recipes are created by registered users and one user can create 0 or many recipes. Recipes can only be created and updated by registered users. contain title, description, ingredients, preparation steps, servings and recipe author. Recipes able to view by categories. Usres can retrieves recipes based on provided ingredients. Recipe response includes video instructions as well. 
+- Users can get recipe details according to input serving details. This endpoint facilitates users to input desired serving sizes and recalculate default ingredient measures. This contains default serving details and calculated serving details.
+- Using reviews endpoints users can provide feedback to recipes. Feedback includes ratings (1 to 5 start) and comments. Recipes may have 0 or more feedback from users. One review belongs to one user and for a specific recipe.
+- The “ingredient” endpoint represents single recipe details. It contains name, description and benefits of it. One ingredient is linked to one or many recipes. Ingredients are used for “recipe search by ingredients”.
+- There is a public API exposed for integrations. This allows third parties to get recipes by providing a set of ingredients. The response contains recipes that match the provided ingredients. This endpoint suitable for supermarkets, food delivery apps, etc…
 
 ---
 
