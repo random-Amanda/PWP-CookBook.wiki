@@ -106,8 +106,9 @@ This section is important because it outlines the concepts that you will later i
 - The “ingredient” endpoint represents single recipe details. It contains name, description and benefits of it. One ingredient is linked to one or many recipes. Ingredients are used for “recipe search by ingredients”.
 - There is a public API exposed for integrations. This allows third parties to get recipes by providing a set of ingredients. The response contains recipes that match the provided ingredients. This endpoint suitable for supermarkets, food delivery apps, etc…
 
+Relations among concepts is given below:
 
-<img src="uploads/Concept_Relationships_Diagram.jpg"></img>
+<img src="uploads/448d6edbd82d4784e9aff04dcbb1c60c/Concept_Relationships_Diagram.jpg"></img>
 
 ---
 
