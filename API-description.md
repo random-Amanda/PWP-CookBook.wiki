@@ -64,7 +64,7 @@ A really short version of an overview for the RESTful Web API could be:
 
 Recipes will be categorized based on cuisines and ingredients. Registered creators can add and update recipes while anyone can find recipes based on cuisines, keywords, authors and lists of ingredients. Users can also rate recipes and add reviews. Videos and images of preparation for each recipe can also be retrieved along with nutritional facts about the dish. The users will also be able to adjust the portion sizes of the recipes.
 
-This API can be used in a supermarket or shopping application to generate recipes based on the selected items of a customers shopping cart. This API can also be integrated to a restaurant or cafeteria application. This can also be integrated into a meal planner app to search for ingredients, recommendations for recipes and personalized meal plans absed on nutritional needas.
+This API can be used in a supermarket or shopping application to generate recipes based on the selected items of a customers shopping cart. This API can also be integrated to a restaurant or cafeteria application. This can also be integrated into a meal planner app to search for ingredients, recommendations for recipes and personalized meal plans based on nutritional needs.
 
 The basic architecture of the API and its integration is given below:
 
@@ -126,7 +126,7 @@ Describe at least one client and one service that could use your Web API. You mu
 
 1. One client can be a shopping application that calls this service to get recipes based on items or ingredients in a shopping cart. The service will respond with suggestions for dishes with additional ingredients that can be bought if needed.
 
-2. This API can also be integrated into a Meal Planner application to suggest recipes based on a users dietary restrictions and nutritional requirements. The request will contain a list of intolerances and/or required nutrition and calory count (eg: Low Carb, Keto, Protein heavy)
+2. This API can also be integrated into a Meal Planner application to suggest recipes based on a users dietary restrictions and nutritional requirements. The request will contain a list of intolerances and/or required nutrition and calorie count (eg: Low Carb, Keto, Protein heavy)
 
 3. It can also be used in a food delivery application that sends a request with the name of the dish to see the ingredients it is made of.
 
