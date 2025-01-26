@@ -171,8 +171,9 @@ An example client that can benifit from this API is a meal planner. A meal plann
 ---
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
-
+<details>
 Used "Grammarly" and "quillbot" for the correction of the grammar.
+</details>
 ---
 
 
