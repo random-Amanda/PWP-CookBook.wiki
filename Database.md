@@ -77,14 +77,122 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
+:pencil2: 
+**Tables**
+
+**1. User**
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+|user_id|int|AUTO_INCREMENT|Unique Identifier for User|NOT NULL UNIQUE| Primary Key|
+|type|varchar|15 characters|The type of user (Guest/Registered/Admin)|NOT NULL|| 
+|email|varchar|200 characters|The email address of user|NOT NULL UNIQUE|| 
+|username|varchar|100 characters|Displayed username of the user|NOT NULL|| 
+|password|varchar|500 characters|Password of the user|NOT NULL||  
+|created_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the user was created|NOT NULL||  
+|updated_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the user was updated||| 
+
+**2. Recipe**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|recipe_id|int|AUTO_INCREMENT|Unique Identifier for the Recipe|NOT NULL UNIQUE| Primary Key|
+|user_id|int||Unique Identifier of the user that wrote this recipe|NOT NULL| Foreign Key (user.user_id)|
+|title|varchar|255 characters|Title of the recipe|NOT NULL|| 
+|description|text||JSON object with the description of the recipe|NOT NULL|| 
+|steps|text||JSON object with all the steps of the recipe|NOT NULL|| 
+|preperation_time|varchar|200 characters|Preperation time of the recipe|NOT NULL||
+|cooking_time|varchar|200 characters|Cooking time of the recipe|NOT NULL|| 
+|serving|int||Portion size / servings of the recipe|NOT NULL|| 
+|approver_id|int||User ID of the user that approved this recipe||| 
+|status|varchar|17 characters|Status of the recipe (draft/published/awaiting_approval)|NOT NULL|| 
+|created_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the recipe was created|NOT NULL||  
+|updated_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the recipe was updated||| 
+
+**3. Review**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|review_id|int|AUTO_INCREMENT|Unique Identifier for Review|NOT NULL UNIQUE| Primary Key|
+|user_id|int||Unique Identifier of the user that wrote this review|NOT NULL| Foreign Key (user.user_id)|
+|recipe_id|int||Unique Identifier of which recipe this review is added to|NOT NULL| Foreign Key (recipe.recipe_id)|
+|rating|int|1-10|Rating given to the recipe from 10 stars|NOT NULL|| 
+|feedback|text||Feedback on the recipe (optional)|||  
+|created_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the review was created|NOT NULL||  
+|updated_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the review was updated||| 
+
+**4. Ingredient**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|ingredient_id|int|AUTO_INCREMENT|Unique Identifier for the Ingredient|NOT NULL UNIQUE| Primary Key|
+|name|varchar|255 characters|Name of the ingredient|NOT NULL|| 
+|description|text||JSON object with the description of the ingredient|NOT NULL||  
+|approver_id|int||User ID of the user that approved this ingredient|| 
+|created_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the ingredient was created|NOT NULL||  
+|updated_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the ingredient was updated||| 
+
+**5. Nutrition**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|nutrition_id|int|AUTO_INCREMENT|Unique Identifier for the Nutrition|NOT NULL UNIQUE| Primary Key|
+|name|varchar|255 characters|Name of the Nutrition|NOT NULL|| 
+|benifits|text||JSON object with the benifits of the Nutrition|NOT NULL||  
+|approver_id|int||User ID of the user that approved this Nutrition|| 
+|created_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the Nutrition was created|NOT NULL||  
+|updated_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the Nutrition was updated||| 
+
+**6. Cuisine**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|cuisine_id|int|AUTO_INCREMENT|Unique Identifier for the Cuisine|NOT NULL UNIQUE| Primary Key|
+|name|varchar|255 characters|Name of the Cuisine|NOT NULL|| 
+|description|text||JSON object with the description of the Cuisine|NOT NULL||  
+|approver_id|int||User ID of the user that approved this Cuisine|| 
+|created_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the Cuisine was created|NOT NULL||  
+|updated_timestamp|DateTime|YYYY-MM-DD HH:MI:SS|Timestamp of when the Cuisine was updated||| 
+
+**7. RecipeIngredientQty**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|qty_id|int|AUTO_INCREMENT|Unique Identifier for the quantity|NOT NULL UNIQUE| Primary Key|
+|recipe_id|int||Unique Identifier of which recipe this ingredient is added to|NOT NULL| Foreign Key (recipe.recipe_id)|
+|ingredient_id|int||Unique Identifier of the ingredient that this quantity is for|NOT NULL| Foreign Key (user.user_id)|
+|qty|float|1-10|Quantity of the given ingredient used in the given recipe|NOT NULL|| 
+|metric|varchar|20 characters|Measuring metric of the ingredient|NOT NULL|| 
+
+**8. RecipeCuisine**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|id|int|AUTO_INCREMENT|Unique Identifier for the record|NOT NULL UNIQUE| Primary Key|
+|recipe_id|int||Unique Identifier of which recipe is of this cuisine|NOT NULL| Foreign Key (recipe.recipe_id)|
+|cuisine_id|int||Unique Identifier of which cuisine this recipe falls into|NOT NULL| Foreign Key (cuisine.cuisine_id)|
+
+**9. RecipeNutrition**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|id|int|AUTO_INCREMENT|Unique Identifier for the record|NOT NULL UNIQUE| Primary Key|
+|recipe_id|int||Unique Identifier of which recipe has this nutrition|NOT NULL| Foreign Key (recipe.recipe_id)|
+|nutrition_id|int||Unique Identifier of which nutrition is in this |NOT NULL| Foreign Key (nutrition.nutrition_id)|
+
+**10. Image**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|image_id|int|AUTO_INCREMENT|Unique Identifier for the record|NOT NULL UNIQUE| Primary Key|
+|link|text||Link containing the image|NOT NULL||
+
+**11. Video**
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
+|video_id|int|AUTO_INCREMENT|Unique Identifier for the record|NOT NULL UNIQUE| Primary Key|
+|link|text||Link containing the Video|NOT NULL|| 
 
 :pencil2: 
 Database diagram
