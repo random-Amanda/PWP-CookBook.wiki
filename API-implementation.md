@@ -226,7 +226,7 @@ This section lists the additional features that will be graded as part of the AP
 
 </details>
 
-### URL Converters
+## URL Converters
 
 <details>
 <summary>
@@ -239,7 +239,8 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:white_check_mark: <strong>Pros of using URL Convertors</strong>
+### :white_check_mark: Pros of using URL Convertors
+### :x: Cons of using URL Convertors
 
 ---
 
