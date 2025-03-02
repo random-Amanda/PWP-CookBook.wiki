@@ -210,7 +210,8 @@ Every resource has a unique URL that clients can use to access it without relyin
 			<li>409 - Integrity Error</li>	
 		</ul>
 
-
+### Statelessness
+Each request from a client to the server contains all the necessary information to process the request. The server does not remember previous requests and processes each one independently. No client state is maintained.
 
 ---
 
@@ -240,11 +241,33 @@ Write a short rationale of how URL converters are used, including your thoughts 
 ---
 
 ### :white_check_mark: Pros of using URL Convertors
+<ul>
+	<li>Extract dynamic values from URLs (e.g., recipeId, username etc.).</li>
+	<li>Improve URL readability and maintainability.</li>
+	<li>Reduce the need for manual parsing inside views.</li>
+	<li>making routing cleaner and more structured.</li>
+</ul>
+
 ### :x: Cons of using URL Convertors
+<ul>
+	<li>Unexpected input formats might be rejected even when they are valid.</li>
+	<li>May add complexity, requiring extra maintenance and documentation.</li>
+	<li>In performance-sensitive applications, overly complex converters might slightly impact request processing time.</li>
+</ul>
+
+Given below is a run through of all URL parameters in the API and what property is used for converting:
+
+|  Convertor       | Parameter | Property | 
+|:-------------------: |:------------:|:--------------------:|
+|ReviewConverter      |   api/reviews/review:review/    |       review_id             | 
+|UserConverter      |   api/users/user:user/       |       username             | 
+|IngredientConverter      |  api/ingredients/ingredient:ingredient/<br>api/recipes/recipe:recipe/ingredients/ingredient:ingredient/      |       name             | 
+|RecipeConverter      |   api/recipes/recipe:recipe<br>api/recipes/recipe:recipe/reviews/<br>api/recipes/recipe:recipe/ingredients/<br>api/recipes/recipe:recipe/ingredients/ingredient:ingredient/     |       recipe_id             | 
+
 
 ---
 
-### Schema Validation
+## Schema Validation
 
 <details>
 <summary>
@@ -257,7 +280,109 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: JSON schema validations are defined in the models:
+### User
+
+```
+def get_schema():
+        """
+        Get the JSON schema for the user model.
+        """
+        return {
+            "type": "object",
+            "properties": {
+                "email": {"type": "string"},
+                "username": {"type": "string"},
+                "password": {"type": "string"}
+            },
+            "required": ["email", "username", "password"]
+        }
+```
+
+### Recipe
+
+```
+def get_schema():
+        """
+        Get the JSON schema for the recipe model.
+        """
+        return {
+            "type": "object",
+            "properties": {
+                "user_id": {"type": "integer"},
+                "title": {"type": "string"},
+                "description": {"type": "string"},
+                "steps": {"type": "string"},
+                "preparation_time": {"type": "string"},
+                "cooking_time": {"type": "string"},
+                "serving": {"type": "integer"}
+            },
+            "required": ["title", "steps", "preparation_time", "cooking_time", "serving"]
+        }
+```
+### Review
+
+```
+def get_schema():
+        """
+        Get the JSON schema for the review model.
+        """
+        return {
+            "type": "object",
+            "properties": {
+                "user_id": {"type": "integer"},
+                "recipe_id": {"type": "integer"},
+                "rating": {"type": "integer"},
+                "feedback": {"type": "string"}
+            },
+            "required": ["rating"]
+        }
+```
+
+### Ingredient
+
+```
+def get_schema():
+        """
+        Get the JSON schema for the ingredient model.
+        """
+        return {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string"},
+                "description": {"type": "string"}
+            },
+            "required": ["name"]
+        }
+```
+
+These validations are called in all PUT and POST funstions of each Recource. The purpose of these validations are to maintain consistency.
+
+example:
+
+```
+def put(self, recipe):
+        if not request.is_json:
+            body = { 
+                "error": {
+                    "title": "Unsupported media type",
+                    "description": "Requests must be JSON"
+                }
+            }
+            return Response(json.dumps(body), status=415, mimetype="application/json")
+        
+        try:
+            validate(request.json, Recipe.get_schema())
+        except ValidationError as e:
+            body = {
+                "error": {
+                    "title": "Invalid JSON document",
+                    "description": str(e)
+                }
+            }
+            return Response(json.dumps(body), status=400, mimetype="application/json")
+```
+
 
 ---
 
@@ -299,7 +424,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
+:pencil: Copilot suggestions were used in some of the implementation. 
 
 ---
 
