@@ -56,8 +56,16 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+|ReviewCollection      |    api/recipes/<recipe:recipe>/reviews/         |       Address of all Reviews of a given recipe               |       POST               |         YES    |
+|ReviewItem       |        api/reviews/<review:review>/      |       Address of a single review               |          DELETE            |         YES    |
+|UserCollection       |        api/users/      |              Address of all users        |          POST &nbsp;&nbsp;  GET            |     YES        |
+|UserItem       |        api/users/<user:user>/     |           Address of a given user           |          GET &nbsp;&nbsp;  PUT &nbsp;&nbsp;  DELETE            |         YES    |
+|IngredientCollection       |        api/ingredients/      |       Address of all ingredients               |          GET  &nbsp;&nbsp; POST            |        YES     |
+|IngredientItem       |        api/ingredients/<ingredient:ingredient>/      |          Address of a given ingredient            |    GET &nbsp;&nbsp;  PUT &nbsp;&nbsp;  DELETE                  |     YES        |
+|RecipeCollection       |        api/recipes/      |          Address of all recipes            |             POST &nbsp;&nbsp;  GET          |        YES     |
+|RecipeItem       |        api/recipes/<recipe:recipe>      |         Address of a given recipe             |       GET  &nbsp;&nbsp; PUT               |       YES      |
+|RecipeIngredientQtyCollection       |        api/recipes/<recipe:recipe>/ingredients/      |      Address of all ingredients of a given recipe             |        POST  &nbsp;&nbsp;  GET              |       YES      |
+|RecipeIngredientQtyItem       |        api/recipes/<recipe:recipe>/ingredients/<ingredient:ingredient>/      |     Address of a given ingredient in a given recipe                 |        GET &nbsp;&nbsp;  PUT &nbsp;&nbsp;  DELETE               |         YES    |
 
 ---
 
@@ -151,7 +159,58 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+### ADDRESSABILITY
+Every resource has a unique URL that clients can use to access it without relying on complex server state. URL convertors are used to extract dynamic values from URLs. For example:
+<ul>
+	<li>api/recipes/ - Accesses a collection of all recipes</li>
+	<li>api/recipes/<'recipeId'>/ - Accesses a single recipe item corresponding to the passed recipe Id</li>
+	<li>api/recipes/<'recipeId;>/ingredients/ - Accesses a collection of all ingredients of a single recipe item corresponding to the passed recipe Id</li>
+	<li>api/recipes/<'recipeId'>/ingredients/<'ingredientId'>/ - Accesses a single ingredient item of single recipe corresponding to the passed recipe Id and ingredient Id</li>
+</ul>
+
+### UNIFORM INTERFACE
+#### Standard HTTP methods are used and resources are represented in standard JSON format:
+<ul>
+	<li>GET → Retrieve a resource</li>
+		<ul>
+			<li> Example: READ user by username <strong>/api/users/user3</strong></li>
+		</ul>
+	<li>POST → Create a new resource</li>
+		<ul>
+			<li> Example: CREAT a new recipe with a JSON body <strong>/api/recipes/</strong></li>
+			<li>{
+    "user_id": 2,
+    "title": "Recipe 5",
+    "description": "Description 5",
+    "steps": "{'step1': 'step 1', 'step2': 'step 2'}",
+    "preparation_time": "30 mins",
+    "cooking_time": "45 mins",
+    "serving": 3
+}</li>
+		</ul>
+	<li>PUT → Update an existing resource</li>
+		<ul>
+			<li> Example: UPDATE a given ingredient with a JSON body <strong>api/ingredients/Ingredient 1</strong></li>
+			<li>{
+    "name": "chili",
+    "description": "Chili peppers exhibit a range of heat and flavors. each offering its own taste and heat level."
+}</li>
+		</ul>
+	<li>DELETE → Remove a resource</li>
+		<ul>
+			<li> Example: DELETE a review by review ID <strong>/api/reviews/1</strong></li>
+		</ul>
+</ul>
+
+#### Standard status codes are used:
+<ul>
+			<li>200 - OK</li>	
+			<li>415 - Unsupported media type</li>		
+			<li>400 - Invalid JSON document</li>				
+			<li>409 - Integrity Error</li>	
+		</ul>
+
+
 
 ---
 
@@ -180,7 +239,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+:white_check_mark: <strong>Pros of using URL Convertors</strong>
 
 ---
 
