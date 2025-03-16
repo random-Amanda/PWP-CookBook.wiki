@@ -431,9 +431,9 @@ Explain your authentication scheme here. Describe the authentication requirement
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Review & Ingredient API resources, Converters and PyLint with code restructuring|Shehan|8h| 
+|User & Recipe API resources, Converters and PyLint|Hans|7h| 
+|Ingredient Qty API resource and Wiki writing|Amanda|7h| 
+|Team discussions (fine-tuning and finalizing)|All|8h| 
 
 

@@ -180,8 +180,8 @@ An example client that can benifit from this API is a meal planner. A meal plann
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Writing Overview and diagrams|Amanda|2h| 
+|Main concepts and API uses|Shehan|2h| 
+|Related Work|Hans|2h| 
+|Team meeting| All|3h| 
 |||| 
