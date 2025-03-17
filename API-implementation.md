@@ -424,7 +424,7 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil: Copilot suggestions were used in some of the implementation. 
+:pencil: Copilot suggestions were used in some of the implementation. The project structuring has been done with refering to the [pwp-sensorhub-ex-2](https://github.com/UniOulu-Ubicomp-Programming-Courses/pwp-senshorhub-ex-2) project.
 
 ---
 
