@@ -197,7 +197,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 :pencil2: 
 Database diagram
 
-<img src="uploads/diagrams/pwp-db.png"></img>
+<img src="uploads/diagrams/pwp-db-updated.png"></img>
 
 ---
 
@@ -241,13 +241,16 @@ Database diagram
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
+:pencil2: Used "Grammarly" and "quillbot" for the correction of the grammar.
+Also AI to search for different fields to add for our considered tables.
+
 ---
 
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Team discussions|All|5h| 
+|Database design diagram|Hans|3h| 
+|Implementation codes|Shehan|4h| 
+|Wiki writing|Amanda|3h| 
 |||| 
