@@ -61,7 +61,7 @@ Include a state diagram of your application, with all the application states. Ea
 
 ---
 
-:pencil2: *Draw here your state machine diagram*
+<img src="uploads/diagrams/StateDiagram.png"></img>
 
 ---
 ## Hypermedia implementation 
@@ -177,7 +177,7 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+:pencil2: The API documentation can be found at <strong>http://localhost:5000/apidocs/</strong>
 
 
 ---
@@ -189,6 +189,8 @@ For all resources you must cover:
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
 ---
+
+:pencil2: Used "Grammarly" and "quillbot" for the correction of the grammar.
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
