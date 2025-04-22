@@ -399,7 +399,23 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: We used the Simple Caching type that caches data in the memory. This is because the current implementation does not cache a lot of resources.
+ #### Recipe API
+
+ The Get method of the recipe API is cached because it is used  constantly and is a taxing function that also fetches reviews and ingredients.
+
+Revipes are cached for 10 hours as we do not ecpect them to be updated freaquently. Other resources are not cached in the current implementation because they are not fetched as frequently.
+
+#### Manual Cache Clearing
+
+Manual cache clearing happens in the following instances:
+
+1. After a Review is added or removed
+	- The PUT and DELETE methods of the Review API
+2. After an Ingredient is created updated or removed
+	- The PUT, POST, DELETE methods of the Ingredient API
+3. After creating or updating a Recipe
+	- The PUT and POST methods of the Recipe API
 
 ---
 
@@ -416,7 +432,10 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: The Authentication is done by using an API key.
+The key is generated when the application is created and hashed using the "bcrypt" library. It is then persisted to the DB.
+
+Every resource requires authentication vis the "API-Key" in all request headers. This is because none of the endpoints are exposed publicly.
 
 ---
 

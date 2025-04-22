@@ -138,7 +138,40 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 ---
 
-:pencil2: <em>Write your text here </em>
+:pencil2: The chosen mediatype was "Mason". This is because it supports hypermedia navigation with built-in links, controls, templates.
+
+We have used custom linked relations under the namespace "cookbook". these custom relations describe specific actions in the API and include additional metadata. The custom links are as follows:
+1. User
+	- cookbook:add-user
+	- cookbook:delete-user
+	- cookbook:update-user
+2. Ingredient
+	- cookbook:add-ingredient
+	- cookbook:delete-ingredient
+	- cookbook:update-ingredient
+3. Recipe
+	- cookbook:add-recipe
+	- cookbook:update-recipe
+4. Review
+	- cookbook:add-review
+	- cookbook:delete-review
+5. RecipeIngredient
+	- cookbook:add-ingredient
+	- cookbook:delete-ingredient
+	- cookbook:update-ingredient
+
+
+These custom links were used because there are no standard IANA relations that are suitable. The "self" relation was used to link back to each individual resource as it was suitable.
+
+#### Connectedness
+
+- Links between related resources
+ 	An example of this is how the Recipe resource links to Review and RecipeIngredient through the following linked relations: 
+	- cookbook:add-ingredient
+	- cookbook:delete-ingredient
+	- cookbook:update-ingredient
+	- cookbook:add-review
+	- cookbook:delete-review 
 
 
 ---
