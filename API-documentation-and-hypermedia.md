@@ -228,7 +228,7 @@ For all resources you must cover:
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Hypermedia implementation, fixing tests|Shehan|8h| 
+|Fixing tests, swagger documentation and PyLint|Hans|8h| 
+|Testing and Wiki|Amanda|6h| 
+|Team discussions (fine-tuning and finalizing)|All|8h|  
