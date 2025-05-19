@@ -66,7 +66,7 @@ You must provide a description of the application. You must clarify which are th
 :pencil2: *Write here your application description*
 
 ---
-CookBookApp is an interactive terminal-based application that allows users to explore, manage, and interact with a comprehensive collection of recipes. It connects to a RESTful backend API to retrieve recipe data, manage user interactions, and enable real-time updates. Designed for simplicity and accessibility, this text-based interface provides a responsive and intuitive experience. Users can browse recipes, add reviews, and even adjust servings—all from within a streamlined command-line interface.
+CookBookApp client is an interactive terminal-based application that allows users to explore, manage, and interact with a comprehensive collection of recipes. It connects to a RESTful backend API to retrieve recipe data, manage user interactions, and enable real-time updates. This text-based interface provides a responsive experience and simple navigation. Users can browse recipes, add reviews, and even adjust servings as they see fit, all from within a streamlined command-line interface.
 
 The main goals of CookBookApp are:
 
@@ -173,87 +173,6 @@ Draw the screen workflow of your client (which are the possible screens that you
 ---
 
 :pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
-
----
-
-
-# Auxiliary Service
-
-Please, note that if you are deploying your WEB API as instructed in Exercise 3, you do not need to complete this task. 
-
-
-## Service description
-### Overview
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
-
-<bloquote>
-You must provide a description of the service. You must clarify which are the goals of the service and how it interacts with your API (and possibly the client). The service can be autonomous entity that does some automated work on the API (data cleaning, calculating composites etc.), or it can be commanded from the client interface to perform heavier tasks that would clog the API server itself (statistics generation, recommendation algorithms etc.). 
-
-
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Write your description here*
-
----
-
-### Functional requirements
-
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
-
-<bloquote>
-Provide a diagram that shows how the service communicates with other parts in the ecosystem.
-
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Put your diagram here*
-
----
-## Auxiliary service implementation
-
-<details>
-<summary>
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-</summary>
-
-<bloquote>
-<strong>The code repository must contain: </strong>
-<ol>
-	<li>The source code for the auxiliary service.&nbsp;</li>
-	<li>External libraries. You can also report them in the <a href="doc/README.md">README.md</a> if the libraries are very big or need to be installed.</li>
-	<li>The code for testing the service (if it exists).</li>
-	<li>We recommend to include a set of scripts to run your service and tests (if they exist).</li>
-	<li>A <a href="doc/README.md">README.md</a> file containing:
-		<ul>
-			<li>Dependencies (external libraries)</li>
-			<li>How to setup/install the service</li>
-			<li>How to configure and run the service</li>
-			<li>How to run the different tests of your service (if you have implemented unit testing)</li>
-		</ul>
-	</li>
-</ol>
-<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). Check Exercise 4 for examples on how to document the code.
-<strong> Should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources.</strong>
-</bloquote>
-
-</details>
-
----
-
-:pencil2: *Do not need to write anything here. Implement your service*
 
 ---
 
