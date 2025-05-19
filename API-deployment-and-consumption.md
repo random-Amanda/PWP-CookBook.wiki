@@ -221,7 +221,20 @@ List all components you are using and a description of the role and functionalit
 
 ---
 
-:pencil2: *Add your text here*
+|**Component** | **Role / Functionality**|**Necessity / Alternatives**|
+|----------- |-----------------------|--------------------------|
+| User	| End user accessing the application.  Interacts with the application via a client app or API client (Postman)	| **Necessity:** Essential for testing and using the application.	|
+| Docker Hub	| Container registry service for storing and managing Docker container images.	| **Necessity:** Securely stores container images. <br> **Alternatives:** Oracle Container Registry, Amazon ECR, GitHub Container Registry.
+| OCI Load Balancer	| Distributes incoming traffic to the appropriate service in the Kubernetes cluster. Routes requests , performs health checks and Scalability.	| **Necessity:** Ensures high availability and reliability by distributing traffic and managing backend service health. <br> **Alternatives:**  NodePort Service, Ingress Controller	|
+| Kubernetes Cluster (OKE)	 | Manages containerized applications across a cluster. Orchestrates deployment, scaling and management of containerized applications.	| **Necessity:** Provides scalability and automates container management. <br> **Alternatives:** Docker Swarm |
+| Node Pool	| Contains the worker nodes that run application pods. Provides the compute resources needed for running containers. | **Necessity:** Essential for hosting the application and its components. <br> **Alternatives:**  Standalone VMs, Managed Kubernetes Services (Other cloud providers offer similar services like AWS (EKS) or GCP (GKE) .) |
+| Pod	| Encapsulating one or more containers and the smallest deployable unit in Kubernetes. Runs the application components **Flask** and **Nginx** together, sharing storage and network resources.	| **Necessity:** Provides a way to manage and scale application components. <br> **Alternatives:** Standalone Containers(independently run without orchestration), Docker Compose	|
+| Docker	| Containerization platform that used for application and its dependencies, ensuring consistent environments across development and production.	| **Necessity:** Provides isolation, consistency, and portability. <br> **Alternatives:** Virtual machines, traditional server deployments.	|
+| Containers	| Encapsulate the application code and dependencies and run applications (**Flask**, **Nginx**) consistently across different environments.	| **Necessity:** Ensure lightweight and portability of the application. <br> **Alternatives:** Virtual Machines, Serverless Functions	|
+| Persistent Storage	| Provides nonvolatile storage for application data. Ensures that data persists even when the individual pods stop.	| **Necessity:** Essential for applications that require data storage, such as databases. <br> **Alternatives:** Cloud Storage Services(AWS S3 or GCP Cloud Storage for object storage)	|
+| Flask	| Python web framework used to develop the CookBook API application. | **Necessity:** Provides routing, request handling, and application structure. <br> **Alternatives:** Node.js, Django, FastAPI |
+| Gunicorn	| Application server for running Python web application.	| **Necessity:** Manages worker processes efficiently. <br> **Alternatives:** Tomcat	|
+| Nginx	| Web server that handles HTTP and HTTPS requests and act as a reverse proxy in front of Gunicorn.	| **Necessity:** Efficiently handles HTTP requests, provides buffering. <br> **Alternatives:** Apache HTTP Server	|
 
 ---
 
