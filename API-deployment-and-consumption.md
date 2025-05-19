@@ -66,6 +66,16 @@ You must provide a description of the application. You must clarify which are th
 :pencil2: *Write here your application description*
 
 ---
+CookBookApp is an interactive terminal-based application that allows users to explore, manage, and interact with a comprehensive collection of recipes. It connects to a RESTful backend API to retrieve recipe data, manage user interactions, and enable real-time updates. Designed for simplicity and accessibility, this text-based interface provides a responsive and intuitive experience. Users can browse recipes, add reviews, and even adjust servings—all from within a streamlined command-line interface.
+
+The main goals of CookBookApp are:
+
+- To deliver a lightweight and responsive cooking assistant through an interactive terminal interface.
+
+- To offer a community-driven platform for recipe creation, feedback, and maintain a database for various recipes.
+
+The key features in the application are view recipes with details on preparation steps, ingredients, reviews all at once, dynamically scale recipe ingredients based on the desired number of servings, view community feedback or submit your own ratings and reviews directly from the terminal.
+
 
 ### Functional requirements
 
@@ -86,7 +96,11 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 :pencil2: *Draw your diagram here including a discussion of use cases*
 
----
+<img src="uploads\diagrams\cookbook_usecase_diagram.png"></img>
+
+The use case diagram outlines the primary functionalities and interactions available in the CookBookApp ecosystem. It distinguishes between two types of actors—User and System User—and groups functionalities under three main management modules: User Management, Ingredient Management, and Recipe Management. Additional administrative features are assigned to the System User.
+
+
 
 
 ## Client design
@@ -269,6 +283,7 @@ You must provide an architecture diagram of the system ready for production depl
 
 :pencil2: *Add your diagram here*
 
+<img src="uploads\diagrams\pwp_cookbook_architecture_diagram.png"></img>
 ---
 
 ### Tools description
@@ -332,13 +347,15 @@ You must deploy the Wep API in environment similar to the one proposed in Exerci
 
 :pencil: If you have use AI during this deliverable, explain what tool/s you have used and how. 
 
+:pencil2: Used "Grammarly" and "quillbot" for the correction of the grammar.
+
 ---
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|Client Implementation and diagrams |Amanda|9h| 
+|Production Deployment and diagrams|Shehan|9h| 
+|Wiki writing and code changes|Hans|6h| 
+|Team meeting | All|4h| 
+||||
