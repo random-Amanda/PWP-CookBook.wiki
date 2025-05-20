@@ -119,8 +119,35 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+The TUI Layout of the client is as follows:
 
+1. First the user is directed to the Main Menu with 3 main options
+
+<img src="uploads\diagrams\tui_main_menu.png"></img>
+
+2. The Recipe Management menu displays the list of all recipes and controls
+
+<img src="uploads\diagrams\recipe_management.png"></img>
+
+3. Each Recipe has it's own controls
+
+<img src="uploads\diagrams\recipe.png"></img>
+
+4. From here the user can access the Recipe Ingredient Menu
+
+<img src="uploads\diagrams\recipe_ingredients.png"></img>
+
+5. Each Recipe Ingredient has it's own controls
+
+<img src="uploads\diagrams\recipe_ingredient.png"></img>
+
+6. The Ingredient Management menu can be accessed through the Main menu
+
+<img src="uploads\diagrams\ingredient_maintenance.png"></img>
+
+7. The User Management menu can also be accessed through the Main menu
+
+<img src="uploads\diagrams\user_management.png"></img>
 ---
 
 ### Screen workflow
@@ -172,7 +199,7 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+:pencil2: The Client Implementation can be found here: https://github.com/random-Amanda/PWP-CookBook-Client
 
 ---
 
