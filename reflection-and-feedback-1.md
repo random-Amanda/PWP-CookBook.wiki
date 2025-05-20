@@ -129,6 +129,12 @@ Comment where you encountered the main difficulties while doing your project wor
 
 :pencil2: *Write here your text*
 
+**Writing Tests** - One of the significant difficulties was writing unit test and get test coverage above 95%. even write test for all the resourses we could not accomplished expected covarage. I have to write test cases for test data generating part, this was the most difficult test that i wrote. Writing effective tests required a deep understanding of the application’s architecture and the interactions between components.
+
+**Implementing Hypermedia** - Integrating hypermedia into the RESTful API was some what difficult task. hypermedia enhance API usability by providing clients with navigable links to related resources, while designing and implementing this feature we had to do continuous changes. 
+
+**Deployment** - Deploying the application was mix of esay and difficult tasks. creating docker and deployed on docker on local machine was easy but deploying on the cloud was bit difficult task. I has to learnt lots of things for that deployment. Configuring the Kubernetes cluster on Oracle Cloud Infrastructure (OCI) required a thorough understanding of both Kubernetes and OCI’s specific configurations.
+
 ---
 
 ## Comments about the course
@@ -149,6 +155,10 @@ Make sincere comments about the course. How this course could be improved? What 
 
 :pencil2: *Write here your text*
 
+This course is the most hands on experience course that I have took. before beging this course I had very less knowledge regarding python but after this course I learnt python thoroughly. Also, using docker, kubernetes, doing cloud deployments were most important part of this. Exercises helps me to understand concepts before applying it on project. 
+
+If you can add AI related things to this in future, that would be great. 
+
 ---
 
 ## Use of AI
@@ -162,8 +172,4 @@ Make sincere comments about the course. How this course could be improved? What 
 ## Resources allocation
 |**Task** |**Estimated time**|
 |:------: |:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|completing the analysis and reflection|1h|| 
