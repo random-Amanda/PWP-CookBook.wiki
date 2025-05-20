@@ -98,7 +98,7 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 <img src="uploads\diagrams\cookbook_usecase_diagram.png"></img>
 
-The use case diagram outlines the primary functionalities and interactions available in the CookBookApp ecosystem. It distinguishes between two types of actors—User and System User—and groups functionalities under three main management modules: User Management, Ingredient Management, and Recipe Management. Additional administrative features are assigned to the System User.
+The use case diagram outlines the primary functionalities and interactions available in the CookBookApp ecosystem. It distinguishes between two types of actors (User and System User) and groups functionalities under three main management modules: User Management, Ingredient Management, and Recipe Management. Additional administrative features are assigned to the System User.
 
 
 
