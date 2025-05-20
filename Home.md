@@ -2,7 +2,7 @@
 |:--------------------------------------: |:----| 
 |**Group Name: bitnbytes**|     |                        
 |**CookBook API** |    |                       
-|Shehan Hettiarachchige|         |                 
+|Nicholas Ruchira Shehan, Hettiarachchige Don|         |                 
 |Amanda Randombage|         |                
 |Hans Madalagama|         |                              
 |Evaluation mode |      |                   
